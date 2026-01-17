@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "840353262839",
+    "project_id": "carwash-a8459",
+    "storage_bucket": "carwash-a8459.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:840353262839:android:47ff3a29c1220b1a1837f2",
+        "android_client_info": {
+          "package_name": "com.doomshell.lexcarwash"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYDf-XVR1_5xtAhnEdwiYdnJTxpyqCmvg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

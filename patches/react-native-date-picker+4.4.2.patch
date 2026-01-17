@@ -1,0 +1,1037 @@
+diff --git a/node_modules/react-native-date-picker/android/build.gradle b/node_modules/react-native-date-picker/android/build.gradle
+index fda6003..fcad83d 100644
+--- a/node_modules/react-native-date-picker/android/build.gradle
++++ b/node_modules/react-native-date-picker/android/build.gradle
+@@ -15,7 +15,10 @@ def safeExtGet(prop, fallback) {
+ android {
+     compileSdkVersion safeExtGet('compileSdkVersion', 29)
+     buildToolsVersion safeExtGet('buildToolsVersion', "25.0.3")
+-
++buildFeatures {
++        buildConfig = true
++    }
++namespace = "com.henninghall.date_picke"
+     defaultConfig {
+         minSdkVersion safeExtGet('minSdkVersion', 18)
+         targetSdkVersion safeExtGet('targetSdkVersion', 25)
+diff --git a/node_modules/react-native-date-picker/android/build/generated/source/buildConfig/debug/com/henninghall/date_picke/BuildConfig.java b/node_modules/react-native-date-picker/android/build/generated/source/buildConfig/debug/com/henninghall/date_picke/BuildConfig.java
+new file mode 100644
+index 0000000..f7ec66b
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/generated/source/buildConfig/debug/com/henninghall/date_picke/BuildConfig.java
+@@ -0,0 +1,12 @@
++/**
++ * Automatically generated file. DO NOT MODIFY
++ */
++package com.henninghall.date_picke;
++
++public final class BuildConfig {
++  public static final boolean DEBUG = Boolean.parseBoolean("true");
++  public static final String LIBRARY_PACKAGE_NAME = "com.henninghall.date_picke";
++  public static final String BUILD_TYPE = "debug";
++  // Field from default config.
++  public static final boolean IS_NEW_ARCHITECTURE_ENABLED = false;
++}
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/AndroidManifest.xml b/node_modules/react-native-date-picker/android/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/AndroidManifest.xml
+new file mode 100644
+index 0000000..8484ea7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/AndroidManifest.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="com.henninghall.date_picke" >
++
++    <uses-sdk android:minSdkVersion="21" />
++
++</manifest>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/output-metadata.json b/node_modules/react-native-date-picker/android/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/output-metadata.json
+new file mode 100644
+index 0000000..7d15bd7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/aapt_friendly_merged_manifests/debug/aapt/output-metadata.json
+@@ -0,0 +1,18 @@
++{
++  "version": 3,
++  "artifactType": {
++    "type": "AAPT_FRIENDLY_MERGED_MANIFESTS",
++    "kind": "Directory"
++  },
++  "applicationId": "com.henninghall.date_picke",
++  "variantName": "debug",
++  "elements": [
++    {
++      "type": "SINGLE",
++      "filters": [],
++      "attributes": [],
++      "outputFile": "AndroidManifest.xml"
++    }
++  ],
++  "elementType": "File"
++}
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/aar_metadata/debug/aar-metadata.properties b/node_modules/react-native-date-picker/android/build/intermediates/aar_metadata/debug/aar-metadata.properties
+new file mode 100644
+index 0000000..776557e
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/aar_metadata/debug/aar-metadata.properties
+@@ -0,0 +1,5 @@
++aarFormatVersion=1.0
++aarMetadataVersion=1.0
++minCompileSdk=1
++minCompileSdkExtension=0
++minAndroidGradlePluginVersion=1.0.0
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/annotation_processor_list/debug/annotationProcessors.json b/node_modules/react-native-date-picker/android/build/intermediates/annotation_processor_list/debug/annotationProcessors.json
+new file mode 100644
+index 0000000..9e26dfe
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/annotation_processor_list/debug/annotationProcessors.json
+@@ -0,0 +1 @@
++{}
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/compile_r_class_jar/debug/R.jar b/node_modules/react-native-date-picker/android/build/intermediates/compile_r_class_jar/debug/R.jar
+new file mode 100644
+index 0000000..d3a7025
+Binary files /dev/null and b/node_modules/react-native-date-picker/android/build/intermediates/compile_r_class_jar/debug/R.jar differ
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/compile_symbol_list/debug/R.txt b/node_modules/react-native-date-picker/android/build/intermediates/compile_symbol_list/debug/R.txt
+new file mode 100644
+index 0000000..602f6ed
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/compile_symbol_list/debug/R.txt
+@@ -0,0 +1,32 @@
++int drawable overlay 0x0
++int id ampm 0x0
++int id container 0x0
++int id date 0x0
++int id day 0x0
++int id empty_end 0x0
++int id empty_start 0x0
++int id hour 0x0
++int id minutes 0x0
++int id month 0x0
++int id overlay_bottom 0x0
++int id overlay_image 0x0
++int id overlay_top 0x0
++int id pickerWrapper 0x0
++int id year 0x0
++int layout ios_clone 0x0
++int layout native_picker 0x0
++int string ampm_description 0x0
++int string date_description 0x0
++int string day_description 0x0
++int string hour_description 0x0
++int string hour_tag 0x0
++int string minutes_description 0x0
++int string minutes_tag 0x0
++int string month_description 0x0
++int string overlay 0x0
++int string time_tag 0x0
++int string year_description 0x0
++int style DatePickerBaseTheme 0x0
++int style DatePickerTheme 0x0
++int style android_native 0x0
++int style android_native_small 0x0
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/drawable_overlay.xml.flat b/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/drawable_overlay.xml.flat
+new file mode 100644
+index 0000000..fe42037
+Binary files /dev/null and b/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/drawable_overlay.xml.flat differ
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/layout_ios_clone.xml.flat b/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/layout_ios_clone.xml.flat
+new file mode 100644
+index 0000000..b742bf4
+Binary files /dev/null and b/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/layout_ios_clone.xml.flat differ
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/layout_native_picker.xml.flat b/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/layout_native_picker.xml.flat
+new file mode 100644
+index 0000000..85c5417
+Binary files /dev/null and b/node_modules/react-native-date-picker/android/build/intermediates/compiled_local_resources/debug/out/layout_native_picker.xml.flat differ
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
+new file mode 100644
+index 0000000..bcfb7f7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
+@@ -0,0 +1,4 @@
++#Mon Dec 30 22:03:10 IST 2024
++com.henninghall.date_picke.react-native-date-picker-main-6\:/layout/native_picker.xml=D\:\\devhub\\carwwww\\node_modules\\react-native-date-picker\\android\\build\\intermediates\\packaged_res\\debug\\layout\\native_picker.xml
++com.henninghall.date_picke.react-native-date-picker-main-6\:/drawable/overlay.xml=D\:\\devhub\\carwwww\\node_modules\\react-native-date-picker\\android\\build\\intermediates\\packaged_res\\debug\\drawable\\overlay.xml
++com.henninghall.date_picke.react-native-date-picker-main-6\:/layout/ios_clone.xml=D\:\\devhub\\carwwww\\node_modules\\react-native-date-picker\\android\\build\\intermediates\\packaged_res\\debug\\layout\\ios_clone.xml
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-fi/values-fi.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-fi/values-fi.xml
+new file mode 100644
+index 0000000..a9dc744
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-fi/values-fi.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Valitse am/pm</string>
++    <string name="date_description">Valitse Päivämäärä</string>
++    <string name="day_description">Valitse Päivä</string>
++    <string name="hour_description">Valitse Tunti</string>
++    <string name="hour_tag">Tunti:</string>
++    <string name="minutes_description">Valitse Minuutit</string>
++    <string name="minutes_tag">Minuutit</string>
++    <string name="month_description">Valitse Kuukausi</string>
++    <string name="overlay">Päivämääränvalitsin</string>
++    <string name="time_tag">Kello on</string>
++    <string name="year_description">Valitse Vuosi</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-fr/values-fr.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-fr/values-fr.xml
+new file mode 100644
+index 0000000..3da5ec1
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-fr/values-fr.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Sélectionnez AM/PM</string>
++    <string name="date_description">Sélectionnez la date</string>
++    <string name="day_description">Sélectionnez le jour</string>
++    <string name="hour_description">Sélectionnez l\'heure</string>
++    <string name="hour_tag">Heure :</string>
++    <string name="minutes_description">Sélectionnez les minutes</string>
++    <string name="minutes_tag">Minutes </string>
++    <string name="month_description">Sélectionnez le mois</string>
++    <string name="overlay">Date Picker Overlay</string>
++    <string name="time_tag">Le temps est</string>
++    <string name="year_description">Sélectionnez l\'année</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-he/values-he.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-he/values-he.xml
+new file mode 100644
+index 0000000..a157fcb
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-he/values-he.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">בחירה ב־AM/PM</string>
++    <string name="date_description">בחירת תאריך</string>
++    <string name="day_description">בחירת יום</string>
++    <string name="hour_description">בחירת שעה</string>
++    <string name="hour_tag">שעה :</string>
++    <string name="minutes_description">בחירת דקות</string>
++    <string name="minutes_tag">דקות </string>
++    <string name="month_description">בחירת חודש</string>
++    <string name="overlay">בוחר תאריכים צף</string>
++    <string name="time_tag">השעה היא</string>
++    <string name="year_description">בחירת שנה</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nb/values-nb.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nb/values-nb.xml
+new file mode 100644
+index 0000000..2b865ce
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nb/values-nb.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Velg am/pm</string>
++    <string name="date_description">Velg dato</string>
++    <string name="day_description">Velg dag</string>
++    <string name="hour_description">Velg time</string>
++    <string name="hour_tag">Time</string>
++    <string name="minutes_description">Velg minutter</string>
++    <string name="minutes_tag">Minutter</string>
++    <string name="month_description">Velg måned</string>
++    <string name="overlay">Datovelger</string>
++    <string name="time_tag">Tiden er</string>
++    <string name="year_description">Velg år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nl/values-nl.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nl/values-nl.xml
+new file mode 100644
+index 0000000..a3f8471
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nl/values-nl.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Selecteer AM/PM</string>
++    <string name="date_description">Selecteer datum</string>
++    <string name="day_description">Selecteer dag</string>
++    <string name="hour_description">Selecteer uur</string>
++    <string name="hour_tag">Uur :</string>
++    <string name="minutes_description">Selecteer minuten</string>
++    <string name="minutes_tag">Minuten </string>
++    <string name="month_description">Selecteer maand</string>
++    <string name="overlay">Date Picker Overlay</string>
++    <string name="time_tag">Tijd is</string>
++    <string name="year_description">Selecteer jaar</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nn/values-nn.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nn/values-nn.xml
+new file mode 100644
+index 0000000..c3e6536
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-nn/values-nn.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Vel am/pm</string>
++    <string name="date_description">Vel dato</string>
++    <string name="day_description">Vel dag</string>
++    <string name="hour_description">Vel time</string>
++    <string name="hour_tag">Time</string>
++    <string name="minutes_description">Vel minutt</string>
++    <string name="minutes_tag">Minutt</string>
++    <string name="month_description">Vel månad</string>
++    <string name="overlay">Datoveljar</string>
++    <string name="time_tag">Tida er</string>
++    <string name="year_description">Vel år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-no/values-no.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-no/values-no.xml
+new file mode 100644
+index 0000000..2b865ce
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-no/values-no.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Velg am/pm</string>
++    <string name="date_description">Velg dato</string>
++    <string name="day_description">Velg dag</string>
++    <string name="hour_description">Velg time</string>
++    <string name="hour_tag">Time</string>
++    <string name="minutes_description">Velg minutter</string>
++    <string name="minutes_tag">Minutter</string>
++    <string name="month_description">Velg måned</string>
++    <string name="overlay">Datovelger</string>
++    <string name="time_tag">Tiden er</string>
++    <string name="year_description">Velg år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-sv/values-sv.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-sv/values-sv.xml
+new file mode 100644
+index 0000000..4f53bc6
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values-sv/values-sv.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Välj am/pm</string>
++    <string name="date_description">Välj ett datum</string>
++    <string name="day_description">Välj en dag</string>
++    <string name="hour_description">Välj en timme</string>
++    <string name="hour_tag">Timme:</string>
++    <string name="minutes_description">Välj minuter</string>
++    <string name="minutes_tag">Minuter</string>
++    <string name="month_description">Välj en månad</string>
++    <string name="overlay">Datumväljare på</string>
++    <string name="time_tag">Tiden är</string>
++    <string name="year_description">Välj ett år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values/values.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values/values.xml
+new file mode 100644
+index 0000000..9412af7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merged.dir/values/values.xml
+@@ -0,0 +1,31 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources xmlns:ns1="http://schemas.android.com/tools">
++    <string name="ampm_description">Select AM/PM</string>
++    <string name="date_description">Select Date</string>
++    <string name="day_description">Select Day</string>
++    <string name="hour_description">Select Hour</string>
++    <string name="hour_tag">Hour :</string>
++    <string name="minutes_description">Select Minutes</string>
++    <string name="minutes_tag">Minutes </string>
++    <string name="month_description">Select Month</string>
++    <string name="overlay">Date Picker Overlay</string>
++    <string name="time_tag">Time is</string>
++    <string name="year_description">Select Year</string>
++    <style name="DatePickerBaseTheme">
++        <item name="android:textSize" ns1:ignore="SpUsage">17sp</item>
++    </style>
++    <style name="DatePickerTheme" parent="DatePickerBaseTheme">
++        
++    </style>
++    <style name="android_native">
++        <item name="android:layout_marginLeft">5dp</item>
++        <item name="android:layout_marginRight">5dp</item>
++        <item name="android:layout_width">wrap_content</item>
++        <item name="android:layout_height">match_parent</item>
++        <item name="android:descendantFocusability">blocksDescendants</item>
++
++    </style>
++    <style name="android_native_small" parent="android_native">
++        <item name="android:layout_width">40dp</item>
++    </style>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+new file mode 100644
+index 0000000..9d2bcb4
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+@@ -0,0 +1,15 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3" xmlns:ns1="http://schemas.android.com/tools"><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res"><file name="overlay" path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\drawable\overlay.xml" qualifiers="" type="drawable"/><file name="ios_clone" path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\layout\ios_clone.xml" qualifiers="" type="layout"/><file name="native_picker" path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\layout\native_picker.xml" qualifiers="" type="layout"/><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values\strings.xml" qualifiers=""><string name="overlay">Date Picker Overlay</string><string name="year_description">Select Year</string><string name="month_description">Select Month</string><string name="date_description">Select Date</string><string name="day_description">Select Day</string><string name="hour_description">Select Hour</string><string name="minutes_description">Select Minutes</string><string name="ampm_description">Select AM/PM</string><string name="time_tag">Time is</string><string name="hour_tag">Hour :</string><string name="minutes_tag">Minutes </string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values\styles.xml" qualifiers=""><style name="DatePickerBaseTheme">
++        <item name="android:textSize" ns1:ignore="SpUsage">17sp</item>
++    </style><style name="DatePickerTheme" parent="DatePickerBaseTheme">
++        
++    </style><style name="android_native">
++        <item name="android:layout_marginLeft">5dp</item>
++        <item name="android:layout_marginRight">5dp</item>
++        <item name="android:layout_width">wrap_content</item>
++        <item name="android:layout_height">match_parent</item>
++        <item name="android:descendantFocusability">blocksDescendants</item>
++
++    </style><style name="android_native_small" parent="android_native">
++        <item name="android:layout_width">40dp</item>
++    </style></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-fi\strings.xml" qualifiers="fi"><string name="overlay">Päivämääränvalitsin</string><string name="year_description">Valitse Vuosi</string><string name="month_description">Valitse Kuukausi</string><string name="date_description">Valitse Päivämäärä</string><string name="day_description">Valitse Päivä</string><string name="hour_description">Valitse Tunti</string><string name="minutes_description">Valitse Minuutit</string><string name="ampm_description">Valitse am/pm</string><string name="time_tag">Kello on</string><string name="hour_tag">Tunti:</string><string name="minutes_tag">Minuutit</string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-fr\strings.xml" qualifiers="fr"><string name="overlay">Date Picker Overlay</string><string name="year_description">Sélectionnez l\'année</string><string name="month_description">Sélectionnez le mois</string><string name="date_description">Sélectionnez la date</string><string name="day_description">Sélectionnez le jour</string><string name="hour_description">Sélectionnez l\'heure</string><string name="minutes_description">Sélectionnez les minutes</string><string name="ampm_description">Sélectionnez AM/PM</string><string name="time_tag">Le temps est</string><string name="hour_tag">Heure :</string><string name="minutes_tag">Minutes </string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-he\strings.xml" qualifiers="he"><string name="overlay">בוחר תאריכים צף</string><string name="year_description">בחירת שנה</string><string name="month_description">בחירת חודש</string><string name="date_description">בחירת תאריך</string><string name="day_description">בחירת יום</string><string name="hour_description">בחירת שעה</string><string name="minutes_description">בחירת דקות</string><string name="ampm_description">בחירה ב־AM/PM</string><string name="time_tag">השעה היא</string><string name="hour_tag">שעה :</string><string name="minutes_tag">דקות </string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-nb\strings.xml" qualifiers="nb"><string name="overlay">Datovelger</string><string name="year_description">Velg år</string><string name="month_description">Velg måned</string><string name="date_description">Velg dato</string><string name="day_description">Velg dag</string><string name="hour_description">Velg time</string><string name="minutes_description">Velg minutter</string><string name="ampm_description">Velg am/pm</string><string name="time_tag">Tiden er</string><string name="hour_tag">Time</string><string name="minutes_tag">Minutter</string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-nl\strings.xml" qualifiers="nl"><string name="overlay">Date Picker Overlay</string><string name="year_description">Selecteer jaar</string><string name="month_description">Selecteer maand</string><string name="date_description">Selecteer datum</string><string name="day_description">Selecteer dag</string><string name="hour_description">Selecteer uur</string><string name="minutes_description">Selecteer minuten</string><string name="ampm_description">Selecteer AM/PM</string><string name="time_tag">Tijd is</string><string name="hour_tag">Uur :</string><string name="minutes_tag">Minuten </string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-nn\strings.xml" qualifiers="nn"><string name="overlay">Datoveljar</string><string name="year_description">Vel år</string><string name="month_description">Vel månad</string><string name="date_description">Vel dato</string><string name="day_description">Vel dag</string><string name="hour_description">Vel time</string><string name="minutes_description">Vel minutt</string><string name="ampm_description">Vel am/pm</string><string name="time_tag">Tida er</string><string name="hour_tag">Time</string><string name="minutes_tag">Minutt</string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-no\strings.xml" qualifiers="no"><string name="overlay">Datovelger</string><string name="year_description">Velg år</string><string name="month_description">Velg måned</string><string name="date_description">Velg dato</string><string name="day_description">Velg dag</string><string name="hour_description">Velg time</string><string name="minutes_description">Velg minutter</string><string name="ampm_description">Velg am/pm</string><string name="time_tag">Tiden er</string><string name="hour_tag">Time</string><string name="minutes_tag">Minutter</string></file><file path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\res\values-sv\strings.xml" qualifiers="sv"><string name="overlay">Datumväljare på</string><string name="year_description">Välj ett år</string><string name="month_description">Välj en månad</string><string name="date_description">Välj ett datum</string><string name="day_description">Välj en dag</string><string name="hour_description">Välj en timme</string><string name="minutes_description">Välj minuter</string><string name="ampm_description">Välj am/pm</string><string name="time_tag">Tiden är</string><string name="hour_tag">Timme:</string><string name="minutes_tag">Minuter</string></file></source></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\build\generated\res\resValues\debug"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="D:\devhub\carwwww\node_modules\react-native-date-picker\android\build\generated\res\resValues\debug"/></dataSet><mergedItems/></merger>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/local_only_symbol_list/debug/R-def.txt b/node_modules/react-native-date-picker/android/build/intermediates/local_only_symbol_list/debug/R-def.txt
+new file mode 100644
+index 0000000..9d4b041
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/local_only_symbol_list/debug/R-def.txt
+@@ -0,0 +1,34 @@
++R_DEF: Internal format may change without notice
++local
++drawable overlay
++id ampm
++id container
++id date
++id day
++id empty_end
++id empty_start
++id hour
++id minutes
++id month
++id overlay_bottom
++id overlay_image
++id overlay_top
++id pickerWrapper
++id year
++layout ios_clone
++layout native_picker
++string ampm_description
++string date_description
++string day_description
++string hour_description
++string hour_tag
++string minutes_description
++string minutes_tag
++string month_description
++string overlay
++string time_tag
++string year_description
++style DatePickerBaseTheme
++style DatePickerTheme
++style android_native
++style android_native_small
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/manifest_merge_blame_file/debug/manifest-merger-blame-debug-report.txt b/node_modules/react-native-date-picker/android/build/intermediates/manifest_merge_blame_file/debug/manifest-merger-blame-debug-report.txt
+new file mode 100644
+index 0000000..78c42d9
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/manifest_merge_blame_file/debug/manifest-merger-blame-debug-report.txt
+@@ -0,0 +1,7 @@
++1<?xml version="1.0" encoding="utf-8"?>
++2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++3    package="com.henninghall.date_picke" >
++4
++5    <uses-sdk android:minSdkVersion="21" />
++6
++7</manifest>
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml b/node_modules/react-native-date-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml
+new file mode 100644
+index 0000000..8484ea7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="com.henninghall.date_picke" >
++
++    <uses-sdk android:minSdkVersion="21" />
++
++</manifest>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/navigation_json/debug/navigation.json b/node_modules/react-native-date-picker/android/build/intermediates/navigation_json/debug/navigation.json
+new file mode 100644
+index 0000000..0637a08
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/navigation_json/debug/navigation.json
+@@ -0,0 +1 @@
++[]
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/drawable/overlay.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/drawable/overlay.xml
+new file mode 100644
+index 0000000..77d78de
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/drawable/overlay.xml
+@@ -0,0 +1,11 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@+id/overlay_image"
++    >
++    <gradient
++        android:startColor="#FFFFFFFF"
++        android:endColor="#00FFFFFF"
++        android:angle="90"
++        android:dither="true"
++        />
++</shape>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/layout/ios_clone.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/layout/ios_clone.xml
+new file mode 100644
+index 0000000..05c00b3
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/layout/ios_clone.xml
+@@ -0,0 +1,190 @@
++<?xml version="1.0" encoding="utf-8"?>
++
++<RelativeLayout android:id="@+id/container"
++    xmlns:custom="http://schemas.android.com/apk/res-auto"
++    xmlns:android="http://schemas.android.com/apk/res/android"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent"
++    android:layoutDirection="ltr"
++    >
++    <LinearLayout
++        android:id="@+id/pickerWrapper"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:orientation="horizontal"
++        android:gravity="center_horizontal"
++        >
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/empty_start"
++            android:tag="empty_start"
++            android:layout_weight="4"
++            custom:npv_ShownCount="5"
++            android:layout_width="0dp"
++            android:layout_height="match_parent"
++            custom:npv_DividerColor="#cccccc"
++            />
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/year"
++            android:layout_weight="1"
++            android:tag="year"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            custom:npv_ShownCount="5"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_DividerColor="#cccccc"
++            android:contentDescription="@string/year_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/month"
++            android:layout_weight="1"
++            android:tag="month"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            custom:npv_ShownCount="5"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_DividerColor="#cccccc"
++            android:contentDescription="@string/month_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true"
++            />
++
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/date"
++            android:tag="date"
++            android:layout_weight="1"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            custom:npv_ShownCount="5"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_DividerColor="#cccccc"
++            android:contentDescription="@string/date_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true"
++            />
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/day"
++            android:tag="day"
++            android:layout_height="match_parent"
++            android:layout_width="wrap_content"
++            custom:npv_ShownCount="5"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_DividerColor="#cccccc"
++            android:contentDescription="@string/day_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true"
++            />
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/hour"
++            android:tag="hour"
++            android:layout_height="match_parent"
++            android:layout_width="wrap_content"
++            android:layout_weight="1"
++            custom:npv_DividerColor="#cccccc"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_ShownCount="5"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            android:contentDescription="@string/hour_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true"
++            />
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/minutes"
++            android:tag="minutes"
++            android:layout_weight="1"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            custom:npv_DividerColor="#cccccc"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_ShownCount="5"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            android:contentDescription="@string/minutes_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true"
++        />
++
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/ampm"
++            android:tag="ampm"
++            android:layout_weight="1"
++            android:layout_width="wrap_content"
++            android:layout_height="match_parent"
++            custom:npv_DividerColor="#cccccc"
++            custom:npv_RespondChangeOnDetached="false"
++            custom:npv_ShownCount="5"
++            custom:npv_TextColorNormal="#aaaaaa"
++            custom:npv_TextColorSelected="#000000"
++            custom:npv_TextSizeNormal="18dp"
++            custom:npv_TextSizeSelected="21dp"
++            android:contentDescription="@string/ampm_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true"
++            />
++            
++        <com.henninghall.date_picker.pickers.IosClone
++            android:id="@+id/empty_end"
++            android:tag="empty_end"
++            android:layout_weight="4"
++            custom:npv_ShownCount="5"
++            android:layout_width="0dp"
++            android:layout_height="match_parent"
++            custom:npv_DividerColor="#cccccc"
++            />
++    </LinearLayout>
++    <LinearLayout
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:orientation="vertical"
++        android:layout_marginBottom="-1dp"
++        >
++        <ImageView
++            android:id="@+id/overlay_top"
++            android:src="@drawable/overlay"
++            android:layout_width="match_parent"
++            android:contentDescription="@string/overlay"
++            android:layout_height="0dp"
++            android:rotation="180"
++            android:layout_weight=".15"
++            android:importantForAccessibility="no"
++            />
++
++        <View
++            android:layout_height="0dp"
++            android:layout_weight=".70"
++            android:layout_width="match_parent"
++            />
++
++        <ImageView
++            android:id="@+id/overlay_bottom"
++            android:src="@drawable/overlay"
++            android:layout_width="match_parent"
++            android:layout_height="0dp"
++            android:layout_weight=".15"
++            android:importantForAccessibility="no"
++        />
++    </LinearLayout>
++
++</RelativeLayout>
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/layout/native_picker.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/layout/native_picker.xml
+new file mode 100644
+index 0000000..11deaa7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/layout/native_picker.xml
+@@ -0,0 +1,82 @@
++<?xml version="1.0" encoding="utf-8"?>
++
++<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
++    android:id="@+id/container"
++    android:layout_width="match_parent"
++    android:layout_height="match_parent"
++    android:orientation="horizontal"
++    android:layoutDirection="ltr"
++>
++
++    <LinearLayout
++        android:id="@+id/pickerWrapper"
++        android:layout_width="match_parent"
++        android:layout_height="match_parent"
++        android:gravity="center"
++        >
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/year"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native"
++            android:tag="year"
++            android:contentDescription="@string/year_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/month"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native"
++            android:tag="month"
++            android:contentDescription="@string/month_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/date"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native_small"
++            android:tag="date"
++            android:contentDescription="@string/date_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/day"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native"
++            android:tag="day"
++            android:contentDescription="@string/day_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/hour"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native_small"
++            android:tag="hour"
++            android:contentDescription="@string/hour_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/minutes"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native_small"
++            android:tag="minutes"
++            android:contentDescription="@string/minutes_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++
++        <com.henninghall.date_picker.pickers.AndroidNative
++            android:id="@+id/ampm"
++            android:theme="@style/DatePickerTheme"
++            style="@style/android_native"
++            android:tag="ampm"
++            android:contentDescription="@string/ampm_description"
++            android:focusable="true"
++            android:focusableInTouchMode="true" />
++    </LinearLayout>
++
++</LinearLayout>
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fi/values-fi.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fi/values-fi.xml
+new file mode 100644
+index 0000000..a9dc744
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fi/values-fi.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Valitse am/pm</string>
++    <string name="date_description">Valitse Päivämäärä</string>
++    <string name="day_description">Valitse Päivä</string>
++    <string name="hour_description">Valitse Tunti</string>
++    <string name="hour_tag">Tunti:</string>
++    <string name="minutes_description">Valitse Minuutit</string>
++    <string name="minutes_tag">Minuutit</string>
++    <string name="month_description">Valitse Kuukausi</string>
++    <string name="overlay">Päivämääränvalitsin</string>
++    <string name="time_tag">Kello on</string>
++    <string name="year_description">Valitse Vuosi</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fr/values-fr.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fr/values-fr.xml
+new file mode 100644
+index 0000000..3da5ec1
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fr/values-fr.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Sélectionnez AM/PM</string>
++    <string name="date_description">Sélectionnez la date</string>
++    <string name="day_description">Sélectionnez le jour</string>
++    <string name="hour_description">Sélectionnez l\'heure</string>
++    <string name="hour_tag">Heure :</string>
++    <string name="minutes_description">Sélectionnez les minutes</string>
++    <string name="minutes_tag">Minutes </string>
++    <string name="month_description">Sélectionnez le mois</string>
++    <string name="overlay">Date Picker Overlay</string>
++    <string name="time_tag">Le temps est</string>
++    <string name="year_description">Sélectionnez l\'année</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-he/values-he.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-he/values-he.xml
+new file mode 100644
+index 0000000..a157fcb
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-he/values-he.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">בחירה ב־AM/PM</string>
++    <string name="date_description">בחירת תאריך</string>
++    <string name="day_description">בחירת יום</string>
++    <string name="hour_description">בחירת שעה</string>
++    <string name="hour_tag">שעה :</string>
++    <string name="minutes_description">בחירת דקות</string>
++    <string name="minutes_tag">דקות </string>
++    <string name="month_description">בחירת חודש</string>
++    <string name="overlay">בוחר תאריכים צף</string>
++    <string name="time_tag">השעה היא</string>
++    <string name="year_description">בחירת שנה</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nb/values-nb.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nb/values-nb.xml
+new file mode 100644
+index 0000000..2b865ce
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nb/values-nb.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Velg am/pm</string>
++    <string name="date_description">Velg dato</string>
++    <string name="day_description">Velg dag</string>
++    <string name="hour_description">Velg time</string>
++    <string name="hour_tag">Time</string>
++    <string name="minutes_description">Velg minutter</string>
++    <string name="minutes_tag">Minutter</string>
++    <string name="month_description">Velg måned</string>
++    <string name="overlay">Datovelger</string>
++    <string name="time_tag">Tiden er</string>
++    <string name="year_description">Velg år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nl/values-nl.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nl/values-nl.xml
+new file mode 100644
+index 0000000..a3f8471
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nl/values-nl.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Selecteer AM/PM</string>
++    <string name="date_description">Selecteer datum</string>
++    <string name="day_description">Selecteer dag</string>
++    <string name="hour_description">Selecteer uur</string>
++    <string name="hour_tag">Uur :</string>
++    <string name="minutes_description">Selecteer minuten</string>
++    <string name="minutes_tag">Minuten </string>
++    <string name="month_description">Selecteer maand</string>
++    <string name="overlay">Date Picker Overlay</string>
++    <string name="time_tag">Tijd is</string>
++    <string name="year_description">Selecteer jaar</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nn/values-nn.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nn/values-nn.xml
+new file mode 100644
+index 0000000..c3e6536
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-nn/values-nn.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Vel am/pm</string>
++    <string name="date_description">Vel dato</string>
++    <string name="day_description">Vel dag</string>
++    <string name="hour_description">Vel time</string>
++    <string name="hour_tag">Time</string>
++    <string name="minutes_description">Vel minutt</string>
++    <string name="minutes_tag">Minutt</string>
++    <string name="month_description">Vel månad</string>
++    <string name="overlay">Datoveljar</string>
++    <string name="time_tag">Tida er</string>
++    <string name="year_description">Vel år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-no/values-no.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-no/values-no.xml
+new file mode 100644
+index 0000000..2b865ce
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-no/values-no.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Velg am/pm</string>
++    <string name="date_description">Velg dato</string>
++    <string name="day_description">Velg dag</string>
++    <string name="hour_description">Velg time</string>
++    <string name="hour_tag">Time</string>
++    <string name="minutes_description">Velg minutter</string>
++    <string name="minutes_tag">Minutter</string>
++    <string name="month_description">Velg måned</string>
++    <string name="overlay">Datovelger</string>
++    <string name="time_tag">Tiden er</string>
++    <string name="year_description">Velg år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-sv/values-sv.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-sv/values-sv.xml
+new file mode 100644
+index 0000000..4f53bc6
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-sv/values-sv.xml
+@@ -0,0 +1,14 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string name="ampm_description">Välj am/pm</string>
++    <string name="date_description">Välj ett datum</string>
++    <string name="day_description">Välj en dag</string>
++    <string name="hour_description">Välj en timme</string>
++    <string name="hour_tag">Timme:</string>
++    <string name="minutes_description">Välj minuter</string>
++    <string name="minutes_tag">Minuter</string>
++    <string name="month_description">Välj en månad</string>
++    <string name="overlay">Datumväljare på</string>
++    <string name="time_tag">Tiden är</string>
++    <string name="year_description">Välj ett år</string>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values/values.xml b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values/values.xml
+new file mode 100644
+index 0000000..9412af7
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values/values.xml
+@@ -0,0 +1,31 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources xmlns:ns1="http://schemas.android.com/tools">
++    <string name="ampm_description">Select AM/PM</string>
++    <string name="date_description">Select Date</string>
++    <string name="day_description">Select Day</string>
++    <string name="hour_description">Select Hour</string>
++    <string name="hour_tag">Hour :</string>
++    <string name="minutes_description">Select Minutes</string>
++    <string name="minutes_tag">Minutes </string>
++    <string name="month_description">Select Month</string>
++    <string name="overlay">Date Picker Overlay</string>
++    <string name="time_tag">Time is</string>
++    <string name="year_description">Select Year</string>
++    <style name="DatePickerBaseTheme">
++        <item name="android:textSize" ns1:ignore="SpUsage">17sp</item>
++    </style>
++    <style name="DatePickerTheme" parent="DatePickerBaseTheme">
++        
++    </style>
++    <style name="android_native">
++        <item name="android:layout_marginLeft">5dp</item>
++        <item name="android:layout_marginRight">5dp</item>
++        <item name="android:layout_width">wrap_content</item>
++        <item name="android:layout_height">match_parent</item>
++        <item name="android:descendantFocusability">blocksDescendants</item>
++
++    </style>
++    <style name="android_native_small" parent="android_native">
++        <item name="android:layout_width">40dp</item>
++    </style>
++</resources>
+\ No newline at end of file
+diff --git a/node_modules/react-native-date-picker/android/build/intermediates/symbol_list_with_package_name/debug/package-aware-r.txt b/node_modules/react-native-date-picker/android/build/intermediates/symbol_list_with_package_name/debug/package-aware-r.txt
+new file mode 100644
+index 0000000..8dac8a3
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/intermediates/symbol_list_with_package_name/debug/package-aware-r.txt
+@@ -0,0 +1,33 @@
++com.henninghall.date_picke
++drawable overlay
++id ampm
++id container
++id date
++id day
++id empty_end
++id empty_start
++id hour
++id minutes
++id month
++id overlay_bottom
++id overlay_image
++id overlay_top
++id pickerWrapper
++id year
++layout ios_clone
++layout native_picker
++string ampm_description
++string date_description
++string day_description
++string hour_description
++string hour_tag
++string minutes_description
++string minutes_tag
++string month_description
++string overlay
++string time_tag
++string year_description
++style DatePickerBaseTheme
++style DatePickerTheme
++style android_native
++style android_native_small
+diff --git a/node_modules/react-native-date-picker/android/build/outputs/logs/manifest-merger-debug-report.txt b/node_modules/react-native-date-picker/android/build/outputs/logs/manifest-merger-debug-report.txt
+new file mode 100644
+index 0000000..b080d14
+--- /dev/null
++++ b/node_modules/react-native-date-picker/android/build/outputs/logs/manifest-merger-debug-report.txt
+@@ -0,0 +1,16 @@
++-- Merging decision tree log ---
++manifest
++ADDED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml:1:1-3:12
++INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml:1:1-3:12
++	package
++		INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml
++	xmlns:android
++		ADDED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml:1:11-69
++uses-sdk
++INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
++INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml
++INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml
++	android:targetSdkVersion
++		INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml
++	android:minSdkVersion
++		INJECTED from D:\devhub\carwwww\node_modules\react-native-date-picker\android\src\main\AndroidManifest.xml
+diff --git a/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml b/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml
+index 8bd7093..0d916a8 100644
+--- a/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml
++++ b/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml
+@@ -1,3 +1,3 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.henninghall.date_picker">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+ 
+ </manifest>

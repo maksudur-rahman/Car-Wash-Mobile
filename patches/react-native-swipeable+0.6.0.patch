@@ -1,0 +1,32 @@
+diff --git a/node_modules/react-native-swipeable/lib/index.js b/node_modules/react-native-swipeable/lib/index.js
+index 57996ad..8385019 100644
+--- a/node_modules/react-native-swipeable/lib/index.js
++++ b/node_modules/react-native-swipeable/lib/index.js
+@@ -16,6 +16,8 @@ var _reactNative = require('react-native');
+ 
+ var _propTypes = require('prop-types');
+ 
++var _deprecatedReactNativePropTypes = require('deprecated-react-native-prop-types');
++
+ function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+ 
+ function _objectWithoutProperties(obj, keys) { var target = {}; for (var i in obj) { if (keys.indexOf(i) >= 0) continue; if (!Object.prototype.hasOwnProperty.call(obj, i)) continue; target[i] = obj[i]; } return target; }
+@@ -603,12 +605,12 @@ Swipeable.propTypes = {
+   swipeStartMinDistance: _propTypes.PropTypes.number,
+ 
+   // styles
+-  style: _reactNative.ViewPropTypes.style,
+-  leftContainerStyle: _reactNative.ViewPropTypes.style,
+-  leftButtonContainerStyle: _reactNative.ViewPropTypes.style,
+-  rightContainerStyle: _reactNative.ViewPropTypes.style,
+-  rightButtonContainerStyle: _reactNative.ViewPropTypes.style,
+-  contentContainerStyle: _reactNative.ViewPropTypes.style
++  style: _deprecatedReactNativePropTypes.ViewPropTypes.style,
++  leftContainerStyle: _deprecatedReactNativePropTypes.ViewPropTypes.style,
++  leftButtonContainerStyle: _deprecatedReactNativePropTypes.ViewPropTypes.style,
++  rightContainerStyle: _deprecatedReactNativePropTypes.ViewPropTypes.style,
++  rightButtonContainerStyle: _deprecatedReactNativePropTypes.ViewPropTypes.style,
++  contentContainerStyle: _deprecatedReactNativePropTypes.ViewPropTypes.style
+ };
+ Swipeable.defaultProps = {
+   leftContent: null,
