@@ -10,7 +10,13 @@ import {useEffect, useRef, useState} from 'react';
 import React from 'react';
 import {localizedStrings} from '../localization/Locale';
 import HeaderOne from '../Component/HeaderOne';
-import {BackHandler, Dimensions, StatusBar, ToastAndroid} from 'react-native';
+import {
+  BackHandler,
+  Dimensions,
+  StatusBar,
+  ToastAndroid,
+  useColorScheme,
+} from 'react-native';
 import {FloatingAction} from 'react-native-floating-action';
 import Carousel from 'react-native-snap-carousel';
 // import Snackbar from 'react-native-snackbar';
@@ -87,6 +93,8 @@ const VehicleImage = ({uri}) => {
 };
 
 const GarrageScreen = ({navigation}) => {
+  const isDarkMode = useColorScheme() === 'dark';
+  const labelTextColor = isDarkMode ? ColorPath.white : ColorPath.black;
   const {ls_home} = localizedStrings;
   const [loader, setLoader] = useState(false);
   const [vehicleList, setVehicleList] = useState([]);
@@ -238,47 +246,22 @@ const GarrageScreen = ({navigation}) => {
   //   ></Image>
   // );
 
-  const renderItem = ({item}) => {
-    const [imageLoading, setImageLoading] = React.useState(true);
-    const [imageError, setImageError] = React.useState(false);
-    
-    return (
-      <View style={{
+  const renderItem = ({item}) => (
+    <View
+      style={{
         height: 150,
-        width: width-20,
+        width: width - 20,
         marginTop: 5,
         marginRight: 10,
         borderRadius: 10,
-        marginLeft:10,
-        marginRight:10,
+        marginLeft: 10,
         backgroundColor: '#f0f0f0',
         justifyContent: 'center',
         alignItems: 'center',
       }}>
-        {imageLoading && (
-          <ActivityIndicator size="small" color={ColorPath.darkblue} />
-        )}
-        <Image
-          style={{
-            height: 150,
-            width: width-20,
-            borderRadius: 10,
-            position: imageLoading ? 'absolute' : 'relative',
-            opacity: imageLoading ? 0 : 1,
-          }}
-          source={{uri: item.image}}
-          onLoadStart={() => setImageLoading(true)}
-          onLoadEnd={() => setImageLoading(false)}
-          onError={() => {
-            setImageError(true);
-            setImageLoading(false);
-          }}
-          resizeMode="cover"
-          cache="force-cache"
-        />
-      </View>
-    );
-  };
+      <VehicleImage uri={item.image} />
+    </View>
+  );
 
   const addedVehicleItem = ({item}) => (
     <View style={styles.spanishCardStyle}>
@@ -527,7 +510,7 @@ const GarrageScreen = ({navigation}) => {
                 source={require('../assets/images/car_shine_icon.png')}
               />
 
-              <Text style={{color: ColorPath.black}}>{ls_Washingservise}</Text>
+              <Text style={{color: labelTextColor}}>{ls_Washingservise}</Text>
             </TouchableOpacity>
           </View>
 
@@ -552,7 +535,7 @@ const GarrageScreen = ({navigation}) => {
                 style={{height: 19, width: 20, margin: 5}}
                 source={require('../assets/images/car_repair_icon.png')}
               />
-              <Text style={{color: ColorPath.black}}>{ls_specialservice}</Text>
+              <Text style={{color: labelTextColor}}>{ls_specialservice}</Text>
             </TouchableOpacity>
           </View>
         </View>

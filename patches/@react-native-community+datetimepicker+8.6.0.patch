@@ -1,0 +1,30 @@
+diff --git a/node_modules/@react-native-community/datetimepicker/src/DateTimePickerAndroid.android.js b/node_modules/@react-native-community/datetimepicker/src/DateTimePickerAndroid.android.js
+index de2b13f..272fcb4 100644
+--- a/node_modules/@react-native-community/datetimepicker/src/DateTimePickerAndroid.android.js
++++ b/node_modules/@react-native-community/datetimepicker/src/DateTimePickerAndroid.android.js
+@@ -53,7 +53,9 @@ function open(props: AndroidNativeProps) {
+     fullscreen,
+     startOnYearSelection,
+   } = props;
+-  validateAndroidProps(props);
++  if (typeof validateAndroidProps === 'function') {
++    validateAndroidProps(props);
++  }
+   invariant(originalValue, 'A date or time must be specified as `value` prop.');
+ 
+   const valueTimestamp = originalValue.getTime();
+diff --git a/node_modules/@react-native-community/datetimepicker/src/datetimepicker.android.js b/node_modules/@react-native-community/datetimepicker/src/datetimepicker.android.js
+index 9f9a427..9796edc 100644
+--- a/node_modules/@react-native-community/datetimepicker/src/datetimepicker.android.js
++++ b/node_modules/@react-native-community/datetimepicker/src/datetimepicker.android.js
+@@ -12,7 +12,9 @@ import {DateTimePickerAndroid} from './DateTimePickerAndroid';
+ export default function RNDateTimePickerAndroid(
+   props: AndroidNativeProps,
+ ): null {
+-  validateAndroidProps(props);
++  if (typeof validateAndroidProps === 'function') {
++    validateAndroidProps(props);
++  }
+   const {
+     mode = ANDROID_MODE.date,
+     display = ANDROID_DISPLAY.default,

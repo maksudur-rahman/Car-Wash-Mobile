@@ -11,6 +11,7 @@ import {
   Button,
   PermissionsAndroid,
   Platform,
+  useColorScheme,
 } from 'react-native';
 import ColorPath from '../assets/ColorPath';
 import {Text} from 'react-native';
@@ -49,6 +50,11 @@ import moment from 'moment';
 import {promptForEnableLocationIfNeeded} from 'react-native-android-location-enabler';
 import FusedLocation from 'react-native-fused-location';
 const BookSpecialServiceScreen = ({navigation, route}) => {
+  const isAndroid = Platform.OS === 'android';
+  const isDarkMode = useColorScheme() === 'dark';
+  const primaryTextColor = isDarkMode ? ColorPath.white : ColorPath.darkblue;
+  const secondaryTextColor = isDarkMode ? ColorPath.gray_lite : ColorPath.gray;
+  const sheetBackgroundColor = isDarkMode ? '#1c1c1e' : '#fff';
   const refRBSheet = useRef();
   const refRBSheet2 = useRef();
   const [checked, setChecked] = React.useState(true);
@@ -175,7 +181,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
         address: address,
         cityId: 18,
         serviceDate: selectedDate2,
-        slotId: selectedSlot2,
+        slotId: selectedSlot?.Id ?? selectedSlot2,
       };
 
       if (marker?.latitude) {
@@ -369,10 +375,11 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
     // Handle any logic you need when the modal is closed
   };
   const handleSelectDate = async date => {
+    const dateValue = date?.Value ?? date;
     setSelectedDate(date);
-    setSelectedDate2(date);
+    setSelectedDate2(dateValue);
 
-    const selectedDate = date.replace('Hoy(', '').replace(')', '');
+    const selectedDate = String(dateValue).replace('Hoy(', '').replace(')', '');
 
     const params2 = {
       date: selectedDate,
@@ -405,6 +412,8 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
   };
   const handleSelectSlot = async date => {
     setSelectedSlot(date);
+    const slotValue = date?.Id ?? date?.Value ?? date?.Name ?? date;
+    setSelectedSlot2(slotValue);
   };
 
   // Function to handle closing of the picker modal
@@ -750,6 +759,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
               lineHeight: s(18),
               fontWeight: '600',
               marginLeft: 25,
+              color: ColorPath.darkblue,
             }}>
             {item?.name}
           </Text>
@@ -763,7 +773,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
             borderRadius: 3,
             justifyContent: 'flex-end',
           }}>
-          <Text style={{fontSize: 14, margin: 5, color: ColorPath.black}}>
+          <Text style={{fontSize: 14, margin: 5, color: ColorPath.darkblue}}>
             L{item?.price}
           </Text>
           <TouchableOpacity
@@ -874,6 +884,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
               },
               container: {
                 flex: 5,
+                backgroundColor: sheetBackgroundColor,
               },
             }}>
             <FlatList
@@ -886,7 +897,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                     style={{
                       marginTop: 60,
                       fontSize: 17,
-                      color: ColorPath.black,
+                      color: primaryTextColor,
                       fontWeight: '500',
                       marginLeft: 25,
                       marginBottom: 15,
@@ -918,7 +929,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                       height: 20,
                       width: '80%',
                       marginLeft: 10,
-                      color: ColorPath.gray,
+                      color: secondaryTextColor,
                       fontWeight: '400',
                       fontSize: 15.5,
                     }}>
@@ -952,7 +963,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                     style={{
                       width: '90%',
                       marginLeft: 10,
-                      color: ColorPath.darkblue,
+                      color: primaryTextColor,
                       fontWeight: '400',
                       fontSize: 15.5,
                     }}>
@@ -990,35 +1001,85 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                       height: 0.5,
                     }}></View>
 
-                  <TouchableOpacity
-                    style={{
-                      flexDirection: 'row',
-                      marginTop: 20,
-                      marginLeft: 12,
-                      alignItems: 'center',
-                    }}
-                    onPress={() => showDateTimePicker()}>
-                    <Image
-                      style={{height: 25, width: 25}}
-                      source={require('../assets/images/select_date_icon.png')}
-                    />
+                  {isAndroid ? (
+                    <PickerModal
+                      items={dateList}
+                      selected={selectedDate}
+                      onSelected={handleSelectDate}
+                      onClosed={handleSelectDateClose}
+                      disabled={!isProfileEditable}
+                      backButtonDisabled
+                      showToTopButton={true}
+                      showAlphabeticalIndex={true}
+                      autoGenerateAlphabeticalIndex={true}
+                      searchPlaceholderText="Search dates"
+                      renderSelectView={(disabled, selected, showModal) => (
+                        <TouchableOpacity
+                          style={{
+                            flexDirection: 'row',
+                            marginTop: 20,
+                            marginLeft: 12,
+                            alignItems: 'center',
+                          }}
+                          onPress={() => showModal()}>
+                          <Image
+                            style={{height: 25, width: 25}}
+                            source={require('../assets/images/select_date_icon.png')}
+                          />
 
-                    <Text
+                          <Text
+                            style={{
+                              height: 20,
+                              width: '80%',
+                              marginLeft: 10,
+                              color: primaryTextColor,
+                              fontWeight: '600',
+                              fontFamily: 'Lato-Regular',
+                              lineHeight: s(18),
+                              fontSize: 15,
+                            }}>
+                            {selectedDate?.Name ||
+                            selectedDate?.Value ||
+                            selectedDate2
+                              ? selectedDate?.Name ||
+                                selectedDate?.Value ||
+                                selectedDate2
+                              : ls_pleaseSelectServiceDate}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+                    />
+                  ) : (
+                    <TouchableOpacity
                       style={{
-                        height: 20,
-                        width: '80%',
-                        marginLeft: 10,
-                        color: ColorPath.darkblue,
-                        fontWeight: '600',
-                        fontFamily: 'Lato-Regular',
-                        lineHeight: s(18),
-                        fontSize: 15,
-                      }}>
-                      {selectedDate2
-                        ? selectedDate2
-                        : ls_pleaseSelectServiceDate}
-                    </Text>
-                  </TouchableOpacity>
+                        flexDirection: 'row',
+                        marginTop: 20,
+                        marginLeft: 12,
+                        alignItems: 'center',
+                      }}
+                      onPress={() => showDateTimePicker()}>
+                      <Image
+                        style={{height: 25, width: 25}}
+                        source={require('../assets/images/select_date_icon.png')}
+                      />
+
+                      <Text
+                        style={{
+                          height: 20,
+                          width: '80%',
+                          marginLeft: 10,
+                          color: primaryTextColor,
+                          fontWeight: '600',
+                          fontFamily: 'Lato-Regular',
+                          lineHeight: s(18),
+                          fontSize: 15,
+                        }}>
+                        {selectedDate2
+                          ? selectedDate2
+                          : ls_pleaseSelectServiceDate}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
 
                   <View
                     style={{
@@ -1028,7 +1089,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                       marginBottom: 10,
                       height: 0.5,
                     }}></View>
-                  {showPicker && (
+                  {!isAndroid && showPicker && (
                     <DateTimePicker
                       testID="dateTimePicker"
                       value={date}
@@ -1040,39 +1101,89 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                     />
                   )}
 
-                  {selectedDate && (
-                    <TouchableOpacity
-                      style={{
-                        flexDirection: 'row',
-                        marginTop: 20,
-                        marginLeft: 12,
-                        alignItems: 'center',
-                      }}
-                      onPress={() => showTimePicker()}>
-                      <Image
-                        style={{height: 25, width: 25}}
-                        source={require('../assets/images/select_date_icon.png')}
-                      />
+                  {isAndroid ? (
+                    <PickerModal
+                      items={slotList}
+                      selected={selectedSlot}
+                      onSelected={handleSelectSlot}
+                      onClosed={handleSelectSlotClose}
+                      disabled={!isProfileEditable || !selectedDate}
+                      backButtonDisabled
+                      showToTopButton={true}
+                      showAlphabeticalIndex={true}
+                      autoGenerateAlphabeticalIndex={true}
+                      searchPlaceholderText="Search slots"
+                      renderSelectView={(disabled, selected, showModal) => (
+                        <TouchableOpacity
+                          style={{
+                            flexDirection: 'row',
+                            marginTop: 20,
+                            marginLeft: 12,
+                            alignItems: 'center',
+                          }}
+                          onPress={() => showModal()}>
+                          <Image
+                            style={{height: 25, width: 25}}
+                            source={require('../assets/images/select_date_icon.png')}
+                          />
 
-                      <Text
+                          <Text
+                            style={{
+                              height: 20,
+                              width: '80%',
+                              marginLeft: 10,
+                              color: primaryTextColor,
+                              fontWeight: '600',
+                              fontFamily: 'Lato-Regular',
+                              lineHeight: s(18),
+                              fontSize: 15,
+                            }}>
+                            {selectedSlot?.Name ||
+                            selectedSlot?.Value ||
+                            selectedSlot2
+                              ? selectedSlot?.Name ||
+                                selectedSlot?.Value ||
+                                selectedSlot2
+                              : ls_pleaseSelectServiceSlot}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+                    />
+                  ) : (
+                    selectedDate && (
+                      <TouchableOpacity
                         style={{
-                          height: 20,
-                          width: '80%',
-                          marginLeft: 10,
-                          color: ColorPath.darkblue,
-                          fontWeight: '600',
-                          fontFamily: 'Lato-Regular',
-                          lineHeight: s(18),
-                          fontSize: 15,
-                        }}>
-                        {selectedSlot2
-                          ? selectedSlot2
-                          : ls_pleaseSelectServiceDate}
-                      </Text>
-                    </TouchableOpacity>
+                          flexDirection: 'row',
+                          marginTop: 20,
+                          marginLeft: 12,
+                          alignItems: 'center',
+                        }}
+                        onPress={() => showTimePicker()}>
+                        <Image
+                          style={{height: 25, width: 25}}
+                          source={require('../assets/images/select_date_icon.png')}
+                        />
+
+                        <Text
+                          style={{
+                            height: 20,
+                            width: '80%',
+                            marginLeft: 10,
+                            color: primaryTextColor,
+                            fontWeight: '600',
+                            fontFamily: 'Lato-Regular',
+                            lineHeight: s(18),
+                            fontSize: 15,
+                          }}>
+                          {selectedSlot2
+                            ? selectedSlot2
+                            : ls_pleaseSelectServiceSlot}
+                        </Text>
+                      </TouchableOpacity>
+                    )
                   )}
                   {/* <Button title="Show Time Picker" onPress={showTimePicker} /> */}
-                  {showPicker2 && (
+                  {!isAndroid && showPicker2 && (
                     <DateTimePicker
                       testID="timePicker"
                       value={time}
@@ -1105,9 +1216,10 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                     marginRight: 20,
                   }}>
                   <TextInput
-                    style={{}}
+                    style={{ color: primaryTextColor, padding: 10 }}
                     multiline
                     placeholder={ls_Specialinter}
+                    placeholderTextColor={secondaryTextColor}
                   />
                 </View>
 
@@ -1151,6 +1263,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
               },
               container: {
                 flex: 8,
+                backgroundColor: sheetBackgroundColor,
               },
             }}>
             <View>
@@ -1226,7 +1339,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
               <View
                 style={{
                   height: '30%',
-                  backgroundColor: ColorPath.white,
+                  backgroundColor: sheetBackgroundColor,
                   marginTop: -10,
                   borderTopLeftRadius: 20,
                   borderTopRightRadius: 20,
@@ -1248,7 +1361,7 @@ const BookSpecialServiceScreen = ({navigation, route}) => {
                     <View style={{width: '80%', marginLeft: 5}}>
                       {/* <Text style={{ color: ColorPath.darkblue, fontSize: 15, fontWeight: "600" }}>Durban</Text> */}
                       {/* <Text style={{ color: ColorPath.gray, fontSize: 14 }}>La Maisonnette Dintevilloise, Champagne - Ardenne, 28 Grande Rue, France</Text> */}
-                      <Text style={{color: ColorPath.gray, fontSize: 14}}>
+                      <Text style={{color: secondaryTextColor, fontSize: 14}}>
                         {address}
                       </Text>
                     </View>

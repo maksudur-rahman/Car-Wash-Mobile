@@ -1,4 +1,4 @@
-import { FlatList, Image, ScrollView, Touchable, TextInput, TouchableOpacity, View, StyleSheet, Alert, Button, PermissionsAndroid } from "react-native";
+import { FlatList, Image, ScrollView, Touchable, TextInput, TouchableOpacity, View, StyleSheet, Alert, Button, PermissionsAndroid, Platform, useColorScheme } from "react-native";
 import ColorPath from "../assets/ColorPath";
 import { Text } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
@@ -19,6 +19,11 @@ import { localizedStrings } from "../localization/Locale";
 import { showMessage } from "react-native-flash-message";
 import DateTimePicker from '@react-native-community/datetimepicker';
 const BookServiceListScreen2 = ({ navigation, route }) => {
+    const isAndroid = Platform.OS === 'android';
+    const isDarkMode = useColorScheme() === 'dark';
+    const primaryTextColor = isDarkMode ? ColorPath.white : ColorPath.darkblue;
+    const secondaryTextColor = isDarkMode ? ColorPath.gray_lite : ColorPath.gray;
+    const sheetBackgroundColor = isDarkMode ? '#1c1c1e' : '#fff';
 
     const refRBSheet = useRef();
     const refRBSheet2 = useRef();
@@ -696,13 +701,13 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                 <View style={{ flex: 3 }}>
                     <Text style={{
                         fontSize: 16, marginLeft: -15, width: '70%', fontFamily: 'Lato-Regular', lineHeight: s(18), fontWeight: "600",
-                        marginLeft: 25
+                        marginLeft: 25, color: ColorPath.darkblue
                     }}>{item?.name}</Text>
                 </View>
 
 
                 <View style={{ flex: 1, flexDirection: "row", alignItems: 'center', borderRadius: 3, justifyContent: "flex-end", }}>
-                    <Text style={{ fontSize: 14, margin: 5, color: ColorPath.black, }}>{item?.price}</Text>
+                    <Text style={{ fontSize: 14, margin: 5, color: ColorPath.darkblue, }}>{item?.price}</Text>
                     <TouchableOpacity
                         onPress={() => {
 
@@ -796,7 +801,8 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                 backgroundColor: '#2D2D2D',
                             },
                             container: {
-                                flex: 5
+                                flex: 5,
+                                backgroundColor: sheetBackgroundColor,
                             }
                         }}>
                         <ScrollView>
@@ -806,7 +812,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                 <Text style={{
                                     marginTop: 60,
                                     fontSize: 17,
-                                    color: ColorPath.black,
+                                    color: primaryTextColor,
                                     fontWeight: "500",
                                     marginLeft: 25,
                                     marginBottom: 15
@@ -836,7 +842,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
 
                                     <Image style={{ height: 25, width: 25 }} source={require('../assets/images/select_location_icon.png')} />
 
-                                    <Text style={{ height: 20, width: '80%', marginLeft: 10, color: ColorPath.gray, fontWeight: "400", fontSize: 15.5 }}>{ls_selectServiceLocation}</Text>
+                                    <Text style={{ height: 20, width: '80%', marginLeft: 10, color: secondaryTextColor, fontWeight: "400", fontSize: 15.5 }}>{ls_selectServiceLocation}</Text>
                                 </TouchableOpacity>
 
 
@@ -851,7 +857,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
 
 
                                     {/* <Text style={{ height: 20, width: '80%', marginLeft: 10, color: ColorPath.darkblue, fontWeight: "400", fontSize: 15.5 }}>Address</Text> */}
-                                    <Text style={{ width: '90%', marginLeft: 10, color: ColorPath.darkblue, fontWeight: "400", fontSize: 15.5 }}>{address}</Text>
+                                    <Text style={{ width: '90%', marginLeft: 10, color: primaryTextColor, fontWeight: "400", fontSize: 15.5 }}>{address}</Text>
                                     {/* <Text style={{ height: 20, width: '90%', marginLeft: 10, color: ColorPath.darkblue, fontWeight: "400", fontSize: 15.5 }}>{address}</Text> */}
                                 </View>
 
@@ -878,7 +884,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
 
                                             <Image style={{ height: 25, width: 25 }} source={require('../assets/images/select_your_city_icon.png')} />
 
-                                            <Text style={{ height: 20, width: '80%', marginLeft: 10, color: ColorPath.darkblue, fontWeight: "600", fontFamily: 'Lato-Regular', lineHeight: s(18), fontSize: 16 }}>{selectedCity ? selectedCity?.Name : ls_pleaseSelectYourCity}</Text>
+                                            <Text style={{ height: 20, width: '80%', marginLeft: 10, color: primaryTextColor, fontWeight: "600", fontFamily: 'Lato-Regular', lineHeight: s(18), fontSize: 16 }}>{selectedCity ? selectedCity?.Name : ls_pleaseSelectYourCity}</Text>
                                         </TouchableOpacity>
 
                                     }
@@ -888,7 +894,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
 
 
                                
-                                {showPicker && (
+                                {!isAndroid && showPicker && (
                                     <DateTimePicker
                                         testID="dateTimePicker"
                                         value={date}
@@ -901,7 +907,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                 )}
 
                            
-                                {showPicker2 && (
+                                {!isAndroid && showPicker2 && (
                                     <DateTimePicker
                                         testID="timePicker"
                                         value={time}
@@ -934,7 +940,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
 
                                             <Image style={{ height: 25, width: 25 }} source={require('../assets/images/select_date_icon.png')} />
 
-                                            <Text style={{ height: 20, width: '80%', marginLeft: 10, color: ColorPath.darkblue, fontWeight: "600", fontFamily: 'Lato-Regular', lineHeight: s(18), fontSize: 16 }}>{selectedDate ? selectedDate?.Name : ls_pleaseSelectServiceDate}</Text>
+                                            <Text style={{ height: 20, width: '80%', marginLeft: 10, color: primaryTextColor, fontWeight: "600", fontFamily: 'Lato-Regular', lineHeight: s(18), fontSize: 16 }}>{selectedDate ? selectedDate?.Name : ls_pleaseSelectServiceDate}</Text>
                                         </TouchableOpacity>
 
                                     }
@@ -960,7 +966,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
 
                                             <Image style={{ height: 25, width: 25 }} source={require('../assets/images/select_date_icon.png')} />
 
-                                            <Text style={{ height: 20, width: '80%', marginLeft: 10, color: ColorPath.darkblue, fontWeight: "600", fontFamily: 'Lato-Regular', lineHeight: s(18), fontSize: 16 }}>{selectedSlot ? selectedSlot?.Name : ls_pleaseSelectServiceSlot}</Text>
+                                            <Text style={{ height: 20, width: '80%', marginLeft: 10, color: primaryTextColor, fontWeight: "600", fontFamily: 'Lato-Regular', lineHeight: s(18), fontSize: 16 }}>{selectedSlot ? selectedSlot?.Name : ls_pleaseSelectServiceSlot}</Text>
                                         </TouchableOpacity>
 
                                     }
@@ -969,7 +975,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                 
                                 <View style={{ borderColor: ColorPath.blue, borderWidth: 1, marginLeft: 20, marginTop: 20, marginRight: 20 }}>
 
-                                    <TextInput style={{}} multiline placeholder="Special Instructions" />
+                                    <TextInput style={{ color: primaryTextColor, padding: 10 }} multiline placeholder="Special Instructions" placeholderTextColor={secondaryTextColor} />
 
 
 
@@ -1004,7 +1010,8 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                 backgroundColor: '#2D2D2D',
                             },
                             container: {
-                                flex: 5
+                                flex: 5,
+                                backgroundColor: sheetBackgroundColor,
                             }
                         }}>
                         <View>
@@ -1063,7 +1070,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                 </View>
                             </View>
 
-                            <View style={{ height: '30%', backgroundColor: ColorPath.white, marginTop: -10, borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
+                            <View style={{ height: '30%', backgroundColor: sheetBackgroundColor, marginTop: -10, borderTopLeftRadius: 20, borderTopRightRadius: 20 }}>
                                 <ScrollView>
                                     <View style={{ flexDirection: 'row', margin: 10 }}>
 
@@ -1073,7 +1080,7 @@ const BookServiceListScreen2 = ({ navigation, route }) => {
                                         <View style={{ width: '80%', marginLeft: 5 }}>
                                             {/* <Text style={{ color: ColorPath.darkblue, fontSize: 15, fontWeight: "600" }}>Durban</Text> */}
                                             {/* <Text style={{ color: ColorPath.gray, fontSize: 14 }}>La Maisonnette Dintevilloise, Champagne - Ardenne, 28 Grande Rue, France</Text> */}
-                                            <Text style={{ color: ColorPath.gray, fontSize: 14 }}>{address}</Text>
+                                            <Text style={{ color: secondaryTextColor, fontSize: 14 }}>{address}</Text>
                                         </View>
 
                                     </View>
